@@ -1,5 +1,9 @@
 # Artifact of Coexistence
 
+> **Download Latest Release:** [GitHub Releases (`BlastFurnace1290-VoidCoexistence`)](https://github.com/BlastFurnace1290/ArtifactOfCoexistence/releases/latest)
+> - **r2modman / Thunderstore Mod Manager:** Download `BlastFurnace1290-VoidCoexistence-x.y.z.zip` and use **Settings → Import local mod**.
+> - **Manual BepInEx install:** Download `BlastFurnace1290-VoidCoexistence-x.y.z-ManualInstall.zip` and extract its folder into `BepInEx/plugins/`.
+
 A Risk of Rain 2 mod that adds the **Artifact of Coexistence** — when enabled, void items no longer corrupt their uncorrupted counterparts, letting both function side-by-side in your inventory (for example, holding **Polylute** and **Ukulele** at the same time).
 
 ## Features
