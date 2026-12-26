@@ -1,0 +1,12 @@
+{
+  "name": "ArtifactOfCoexistence",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/BlastFurnaceNS/ArtifactOfCoexistence",
+  "description": "Adds the Artifact of Coexistence: void items and their uncorrupted counterparts can function side-by-side, with per-item RiskOfOptions toggles, vanilla corner-case fixes, and full Nautilus/Quality/Starstorm2 compatibility.",
+  "dependencies": [
+    "bbepis-BepInExPack-5.4.2117",
+    "RiskofThunder-R2API_ContentManagement-1.1.0",
+    "RiskofThunder-R2API_Language-1.1.0",
+    "Rune580-Risk_Of_Options-2.8.6"
+  ]
+}

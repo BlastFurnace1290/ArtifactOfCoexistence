@@ -1,0 +1,29 @@
+name: Build, Test, and Package
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build & Package Thunderstore Bundle
+        run: ./scripts/package-thunderstore.sh
+
+      - name: Upload Thunderstore Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtifactOfCoexistence-Thunderstore
+          path: dist/BlastFurnaceNS-ArtifactOfCoexistence-*.zip
