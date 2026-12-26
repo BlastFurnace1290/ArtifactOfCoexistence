@@ -6,9 +6,9 @@ DIST_DIR="$ROOT_DIR/dist"
 STAGE_DIR="$DIST_DIR/staging"
 PLUGIN_DLL="$ROOT_DIR/src/ArtifactOfCoexistence/bin/Release/netstandard2.1/ArtifactOfCoexistence.dll"
 VERSION="$(jq -r '.version_number' "$ROOT_DIR/Thunderstore/manifest.json")"
-TOP_DIR_NAME="BlastFurnaceNS-Void Coexistence"
-INNER_PLUGIN_DIR="Void Coexistence"
-ZIP_PATH="$DIST_DIR/BlastFurnaceNS-Void_Coexistence-${VERSION}.zip"
+TOP_DIR_NAME="BlastFurnace1290-VoidCoexistence"
+INNER_PLUGIN_DIR="VoidCoexistence"
+ZIP_PATH="$DIST_DIR/BlastFurnace1290-VoidCoexistence-${VERSION}.zip"
 
 dotnet build "$ROOT_DIR/src/ArtifactOfCoexistence/ArtifactOfCoexistence.csproj" -c Release
 dotnet test "$ROOT_DIR/tests/ArtifactOfCoexistence.Tests/ArtifactOfCoexistence.Tests.csproj" -c Release

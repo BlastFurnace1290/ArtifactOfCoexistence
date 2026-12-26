@@ -20,7 +20,7 @@ namespace ArtifactOfCoexistence
     [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
     public sealed class ArtifactOfCoexistencePlugin : BaseUnityPlugin
     {
-        public const string PluginAuthor = "BlastFurnaceNS";
+        public const string PluginAuthor = "BlastFurnace1290";
         public const string PluginName = "ArtifactOfCoexistence";
         public const string DisplayName = "Artifact of Coexistence";
         public const string PluginGUID = "com." + PluginAuthor + "." + PluginName;

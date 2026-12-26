@@ -8,7 +8,7 @@
     <AssemblyName>ArtifactOfCoexistence</AssemblyName>
     <RootNamespace>ArtifactOfCoexistence</RootNamespace>
     <Version>1.0.0</Version>
-    <Authors>BlastFurnaceNS</Authors>
+    <Authors>BlastFurnace1290</Authors>
     <Description>Adds the Artifact of Coexistence, allowing void items and their uncorrupted counterparts to work side-by-side with per-item RiskOfOptions toggles and corner-case fixes.</Description>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>

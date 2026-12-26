@@ -26,4 +26,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: VoidCoexistence-Package
-          path: dist/BlastFurnaceNS-Void_Coexistence-*.zip
+          path: dist/BlastFurnace1290-VoidCoexistence-*.zip
