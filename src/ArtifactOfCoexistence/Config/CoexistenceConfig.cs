@@ -27,6 +27,7 @@ namespace ArtifactOfCoexistence.Config
         public static ConfigEntry<AtGPlasmaShrimpBehavior> MissileBehavior { get; private set; }
         public static ConfigEntry<BandCoexistenceBehavior> BandBehavior { get; private set; }
         public static ConfigEntry<ExtraLifeRevivePriority> RevivePriority { get; private set; }
+        public static ConfigEntry<SaleStarPaleStarBehavior> SaleStarBehavior { get; private set; }
 
         internal static void Init(ConfigFile configFile)
         {
@@ -83,6 +84,15 @@ namespace ArtifactOfCoexistence.Config
                 "- DiosFirst: Dio's Best Friend revives first (vanilla order, preserves uncorrupted items longer).\n" +
                 "- LarvaFirst: Pluripotent Larva revives before Dio's Best Friend.");
 
+            SaleStarBehavior = _configFile.Bind(
+                SectionCornerCases,
+                "Sale Star vs Pale Star (Nautilus)",
+                SaleStarPaleStarBehavior.BothTrigger,
+                "Fixes Nautilus's Pale Star destroying a chest after Sale Star has already been consumed.\n" +
+                "- BothTrigger: Pale Star spawns its Void Potential AND Sale Star still drops its bonus item(s) (preserving Quality Sale Star upgrades).\n" +
+                "- PaleStarFirst: Pale Star triggers on the chest and Sale Star is saved for the next chest.\n" +
+                "- SaleStarFirst: Sale Star triggers on the chest and Pale Star is saved for the next chest.");
+
             SyncStaticRulesFromConfig();
 
             DefaultCoexistForNewItems.SettingChanged += (_, _) => SyncStaticRulesFromConfig();
@@ -91,6 +101,7 @@ namespace ArtifactOfCoexistence.Config
             MissileBehavior.SettingChanged += (_, _) => SyncStaticRulesFromConfig();
             BandBehavior.SettingChanged += (_, _) => SyncStaticRulesFromConfig();
             RevivePriority.SettingChanged += (_, _) => SyncStaticRulesFromConfig();
+            SaleStarBehavior.SettingChanged += (_, _) => SyncStaticRulesFromConfig();
 
             RiskOfOptionsCompat.AddChoice(ActiveCorruptionMode, ArtifactOfCoexistencePlugin.PluginGUID, ArtifactOfCoexistencePlugin.DisplayName);
             RiskOfOptionsCompat.AddCheckBox(DefaultCoexistForNewItems, ArtifactOfCoexistencePlugin.PluginGUID, ArtifactOfCoexistencePlugin.DisplayName);
@@ -115,6 +126,10 @@ namespace ArtifactOfCoexistence.Config
             RiskOfOptionsCompat.AddChoice(MissileBehavior, ArtifactOfCoexistencePlugin.PluginGUID, ArtifactOfCoexistencePlugin.DisplayName);
             RiskOfOptionsCompat.AddChoice(BandBehavior, ArtifactOfCoexistencePlugin.PluginGUID, ArtifactOfCoexistencePlugin.DisplayName);
             RiskOfOptionsCompat.AddChoice(RevivePriority, ArtifactOfCoexistencePlugin.PluginGUID, ArtifactOfCoexistencePlugin.DisplayName);
+            if (NautilusCompat.IsLoaded)
+            {
+                RiskOfOptionsCompat.AddChoice(SaleStarBehavior, ArtifactOfCoexistencePlugin.PluginGUID, ArtifactOfCoexistencePlugin.DisplayName);
+            }
         }
 
         private static void SyncStaticRulesFromConfig()
@@ -125,6 +140,7 @@ namespace ArtifactOfCoexistence.Config
             Rules.MissileBehavior = MissileBehavior.Value;
             Rules.BandBehavior = BandBehavior.Value;
             Rules.RevivePriority = RevivePriority.Value;
+            Rules.SaleStarBehavior = SaleStarBehavior.Value;
         }
 
         private static void SetAllDiscoveredItems(bool allowCoexistence)

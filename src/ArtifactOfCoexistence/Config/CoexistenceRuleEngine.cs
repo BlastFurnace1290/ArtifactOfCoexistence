@@ -86,6 +86,25 @@ namespace ArtifactOfCoexistence.Config
         LarvaFirst = 1
     }
 
+    public enum SaleStarPaleStarBehavior
+    {
+        /// <summary>
+        /// Both trigger on the same chest: Pale Star converts the primary drop into a Void Potential
+        /// and Sale Star still drops its bonus item(s) (preserving Quality Sale Star upgrades).
+        /// </summary>
+        BothTrigger = 0,
+
+        /// <summary>
+        /// Pale Star triggers first on a chest; Sale Star is preserved for the next chest.
+        /// </summary>
+        PaleStarFirst = 1,
+
+        /// <summary>
+        /// Sale Star triggers first on a chest; Pale Star is preserved for the next chest.
+        /// </summary>
+        SaleStarFirst = 2
+    }
+
     /// <summary>
     /// Pure, Unity-independent rule evaluation engine for Artifact of Coexistence.
     /// Encapsulates all corruption-gating, active-corruption, and corner-case decisions
@@ -101,6 +120,7 @@ namespace ArtifactOfCoexistence.Config
         public AtGPlasmaShrimpBehavior MissileBehavior { get; set; } = AtGPlasmaShrimpBehavior.BothFire;
         public BandCoexistenceBehavior BandBehavior { get; set; } = BandCoexistenceBehavior.BothFireSimultaneously;
         public ExtraLifeRevivePriority RevivePriority { get; set; } = ExtraLifeRevivePriority.DiosFirst;
+        public SaleStarPaleStarBehavior SaleStarBehavior { get; set; } = SaleStarPaleStarBehavior.BothTrigger;
 
         public void SetVoidItemCoexistence(string canonicalVoidItemName, bool allowCoexistence)
         {
@@ -209,6 +229,30 @@ namespace ArtifactOfCoexistence.Config
                    RevivePriority == ExtraLifeRevivePriority.LarvaFirst &&
                    hasExtraLife &&
                    hasExtraLifeVoid;
+        }
+
+        public bool ShouldSkipSaleStarForPaleStar(bool artifactActive, bool hasSaleStar, bool hasPaleStar)
+        {
+            return artifactActive &&
+                   SaleStarBehavior == SaleStarPaleStarBehavior.PaleStarFirst &&
+                   hasSaleStar &&
+                   hasPaleStar;
+        }
+
+        public bool ShouldSkipPaleStarForSaleStar(bool artifactActive, bool saleStarTriggeredOnChest, bool hasPaleStar)
+        {
+            return artifactActive &&
+                   SaleStarBehavior == SaleStarPaleStarBehavior.SaleStarFirst &&
+                   saleStarTriggeredOnChest &&
+                   hasPaleStar;
+        }
+
+        public bool ShouldDropSaleStarBonusAlongsidePaleStar(bool artifactActive, bool paleStarConsumedOnChest, int chestDropCount)
+        {
+            return artifactActive &&
+                   SaleStarBehavior == SaleStarPaleStarBehavior.BothTrigger &&
+                   paleStarConsumedOnChest &&
+                   chestDropCount > 1;
         }
 
         /// <summary>

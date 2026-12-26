@@ -160,6 +160,33 @@ namespace ArtifactOfCoexistence.Tests
             Assert.False(rules.ShouldPreferLarvaOverDios(false, hasExtraLife: true, hasExtraLifeVoid: true));
         }
 
+        [Fact]
+        public void SaleStarVsPaleStar_EvaluatesAllThreeModesCorrectly()
+        {
+            CoexistenceRuleEngine rules = new CoexistenceRuleEngine();
+
+            // Default: BothTrigger
+            Assert.True(rules.ShouldDropSaleStarBonusAlongsidePaleStar(true, paleStarConsumedOnChest: true, chestDropCount: 2));
+            Assert.False(rules.ShouldDropSaleStarBonusAlongsidePaleStar(true, paleStarConsumedOnChest: true, chestDropCount: 1));
+            Assert.False(rules.ShouldDropSaleStarBonusAlongsidePaleStar(true, paleStarConsumedOnChest: false, chestDropCount: 2));
+            Assert.False(rules.ShouldSkipSaleStarForPaleStar(true, hasSaleStar: true, hasPaleStar: true));
+            Assert.False(rules.ShouldSkipPaleStarForSaleStar(true, saleStarTriggeredOnChest: true, hasPaleStar: true));
+
+            // PaleStarFirst
+            rules.SaleStarBehavior = SaleStarPaleStarBehavior.PaleStarFirst;
+            Assert.True(rules.ShouldSkipSaleStarForPaleStar(true, hasSaleStar: true, hasPaleStar: true));
+            Assert.False(rules.ShouldSkipSaleStarForPaleStar(true, hasSaleStar: true, hasPaleStar: false));
+            Assert.False(rules.ShouldSkipSaleStarForPaleStar(false, hasSaleStar: true, hasPaleStar: true));
+            Assert.False(rules.ShouldDropSaleStarBonusAlongsidePaleStar(true, paleStarConsumedOnChest: true, chestDropCount: 2));
+
+            // SaleStarFirst
+            rules.SaleStarBehavior = SaleStarPaleStarBehavior.SaleStarFirst;
+            Assert.True(rules.ShouldSkipPaleStarForSaleStar(true, saleStarTriggeredOnChest: true, hasPaleStar: true));
+            Assert.False(rules.ShouldSkipPaleStarForSaleStar(true, saleStarTriggeredOnChest: false, hasPaleStar: true));
+            Assert.False(rules.ShouldSkipPaleStarForSaleStar(false, saleStarTriggeredOnChest: true, hasPaleStar: true));
+            Assert.False(rules.ShouldDropSaleStarBonusAlongsidePaleStar(true, paleStarConsumedOnChest: true, chestDropCount: 2));
+        }
+
         [Theory]
         [InlineData("Lost Seer's Lenses", "Lost Seers Lenses")]
         [InlineData("Collector's Appraisal [Void]", "Collectors Appraisal Void")]

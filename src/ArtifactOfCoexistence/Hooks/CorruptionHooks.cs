@@ -1,5 +1,6 @@
 using System;
 using ArtifactOfCoexistence.Artifact;
+using ArtifactOfCoexistence.Compat;
 using ArtifactOfCoexistence.Config;
 using RoR2;
 using RoR2.Items;
@@ -132,6 +133,12 @@ namespace ArtifactOfCoexistence.Hooks
             Inventory inventory,
             out Inventory.ItemTransformation.TryTransformResult result)
         {
+            if (NautilusCompat.ShouldSuppressSaleStarConsume(self.originalItemIndex, self.newItemIndex))
+            {
+                result = default;
+                return false;
+            }
+
             if (_stepInventoryInfectionDepth == 0 &&
                 self.transformationType == (ItemTransformationTypeIndex)CharacterMasterNotificationQueue.TransformationType.ContagiousVoid &&
                 CoexistenceArtifact.IsActive &&
