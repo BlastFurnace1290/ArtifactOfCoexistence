@@ -22,8 +22,8 @@ jobs:
       - name: Build & Package Thunderstore Bundle
         run: ./scripts/package-thunderstore.sh
 
-      - name: Upload Thunderstore Artifact
+      - name: Upload Mod Archive Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ArtifactOfCoexistence-Thunderstore
-          path: dist/BlastFurnaceNS-ArtifactOfCoexistence-*.zip
+          name: VoidCoexistence-Package
+          path: dist/BlastFurnaceNS-Void_Coexistence-*.zip

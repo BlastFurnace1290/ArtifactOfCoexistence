@@ -6,19 +6,21 @@ DIST_DIR="$ROOT_DIR/dist"
 STAGE_DIR="$DIST_DIR/staging"
 PLUGIN_DLL="$ROOT_DIR/src/ArtifactOfCoexistence/bin/Release/netstandard2.1/ArtifactOfCoexistence.dll"
 VERSION="$(jq -r '.version_number' "$ROOT_DIR/Thunderstore/manifest.json")"
-ZIP_PATH="$DIST_DIR/BlastFurnaceNS-ArtifactOfCoexistence-${VERSION}.zip"
+TOP_DIR_NAME="BlastFurnaceNS-Void Coexistence"
+INNER_PLUGIN_DIR="Void Coexistence"
+ZIP_PATH="$DIST_DIR/BlastFurnaceNS-Void_Coexistence-${VERSION}.zip"
 
 dotnet build "$ROOT_DIR/src/ArtifactOfCoexistence/ArtifactOfCoexistence.csproj" -c Release
 dotnet test "$ROOT_DIR/tests/ArtifactOfCoexistence.Tests/ArtifactOfCoexistence.Tests.csproj" -c Release
 
 rm -rf "$STAGE_DIR"
-mkdir -p "$STAGE_DIR/plugins"
+mkdir -p "$STAGE_DIR/$TOP_DIR_NAME/$INNER_PLUGIN_DIR"
 
-cp "$PLUGIN_DLL" "$STAGE_DIR/plugins/ArtifactOfCoexistence.dll"
-cp "$ROOT_DIR/Thunderstore/manifest.json" "$STAGE_DIR/manifest.json"
-cp "$ROOT_DIR/Thunderstore/icon.png" "$STAGE_DIR/icon.png"
-cp "$ROOT_DIR/Thunderstore/CHANGELOG.md" "$STAGE_DIR/CHANGELOG.md"
-cp "$ROOT_DIR/README.md" "$STAGE_DIR/README.md"
+cp "$PLUGIN_DLL" "$STAGE_DIR/$TOP_DIR_NAME/$INNER_PLUGIN_DIR/ArtifactOfCoexistence.dll"
+cp "$ROOT_DIR/Thunderstore/manifest.json" "$STAGE_DIR/$TOP_DIR_NAME/manifest.json"
+cp "$ROOT_DIR/Thunderstore/icon.png" "$STAGE_DIR/$TOP_DIR_NAME/icon.png"
+cp "$ROOT_DIR/Thunderstore/CHANGELOG.md" "$STAGE_DIR/$TOP_DIR_NAME/CHANGELOG.md"
+cp "$ROOT_DIR/README.md" "$STAGE_DIR/$TOP_DIR_NAME/README.md"
 
 rm -f "$ZIP_PATH"
 python3 - "$STAGE_DIR" "$ZIP_PATH" <<'PYEOF'
@@ -32,4 +34,4 @@ with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
             zf.write(full, arc)
 PYEOF
 
-echo "Packaged Thunderstore archive: $ZIP_PATH"
+echo "Packaged archive: $ZIP_PATH"
