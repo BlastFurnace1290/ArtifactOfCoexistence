@@ -23,7 +23,7 @@ cp "$PLUGIN_DLL" "$TS_STAGE_DIR/plugins/ArtifactOfCoexistence.dll"
 cp "$ROOT_DIR/Thunderstore/manifest.json" "$TS_STAGE_DIR/manifest.json"
 cp "$ROOT_DIR/Thunderstore/icon.png" "$TS_STAGE_DIR/icon.png"
 cp "$ROOT_DIR/Thunderstore/CHANGELOG.md" "$TS_STAGE_DIR/CHANGELOG.md"
-cp "$ROOT_DIR/README.md" "$TS_STAGE_DIR/README.md"
+cp "$ROOT_DIR/Thunderstore/README.md" "$TS_STAGE_DIR/README.md"
 
 # 2. Manual BepInEx/plugins drop-in archive (BlastFurnace1290-VoidCoexistence/ folder at zip root)
 rm -rf "$MANUAL_STAGE_DIR"
@@ -33,7 +33,7 @@ cp "$PLUGIN_DLL" "$MANUAL_STAGE_DIR/$TOP_DIR_NAME/$INNER_PLUGIN_DIR/ArtifactOfCo
 cp "$ROOT_DIR/Thunderstore/manifest.json" "$MANUAL_STAGE_DIR/$TOP_DIR_NAME/manifest.json"
 cp "$ROOT_DIR/Thunderstore/icon.png" "$MANUAL_STAGE_DIR/$TOP_DIR_NAME/icon.png"
 cp "$ROOT_DIR/Thunderstore/CHANGELOG.md" "$MANUAL_STAGE_DIR/$TOP_DIR_NAME/CHANGELOG.md"
-cp "$ROOT_DIR/README.md" "$MANUAL_STAGE_DIR/$TOP_DIR_NAME/README.md"
+cp "$ROOT_DIR/Thunderstore/README.md" "$MANUAL_STAGE_DIR/$TOP_DIR_NAME/README.md"
 
 rm -f "$TS_ZIP_PATH" "$MANUAL_ZIP_PATH"
 python3 - "$TS_STAGE_DIR" "$TS_ZIP_PATH" "$MANUAL_STAGE_DIR" "$MANUAL_ZIP_PATH" <<'PYEOF'

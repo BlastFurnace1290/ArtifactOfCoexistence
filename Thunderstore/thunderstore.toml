@@ -1,0 +1,36 @@
+[config]
+schemaVersion = "0.0.1"
+
+[package]
+namespace = "BlastFurnace1290"
+name = "VoidCoexistence"
+versionNumber = "1.0.0"
+description = "Adds the Artifact of Coexistence: void items and their uncorrupted counterparts can function side-by-side, with per-item RiskOfOptions toggles, vanilla corner-case fixes, and full Nautilus/Quality/Starstorm2 compatibility."
+websiteUrl = "https://github.com/BlastFurnace1290/ArtifactOfCoexistence"
+containsNsfwContent = false
+
+[package.dependencies]
+bbepis-BepInExPack = "5.4.2117"
+RiskofThunder-R2API_ContentManagement = "1.1.0"
+RiskofThunder-R2API_Language = "1.1.0"
+Rune580-Risk_Of_Options = "2.8.6"
+
+[build]
+icon = "./icon.png"
+readme = "./README.md"
+outdir = "../dist"
+
+[[build.copy]]
+source = "../src/ArtifactOfCoexistence/bin/Release/netstandard2.1/ArtifactOfCoexistence.dll"
+target = "plugins/ArtifactOfCoexistence.dll"
+
+[[build.copy]]
+source = "./CHANGELOG.md"
+target = "CHANGELOG.md"
+
+[publish]
+repository = "https://thunderstore.io"
+communities = [ "riskofrain2" ]
+
+[publish.categories]
+riskofrain2 = [ "mods", "artifacts", "items", "tweaks", "survivors-of-the-void", "ai-generated" ]

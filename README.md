@@ -1,8 +1,11 @@
 # Artifact of Coexistence
 
-> **Download Latest Release:** [GitHub Releases (`BlastFurnace1290-VoidCoexistence`)](https://github.com/BlastFurnace1290/ArtifactOfCoexistence/releases/latest)
-> - **r2modman / Thunderstore Mod Manager:** Download `BlastFurnace1290-VoidCoexistence-x.y.z.zip` and use **Settings → Import local mod**.
-> - **Manual BepInEx install:** Download `BlastFurnace1290-VoidCoexistence-x.y.z-ManualInstall.zip` and extract its folder into `BepInEx/plugins/`.
+[![Thunderstore](https://img.shields.io/thunderstore/v/BlastFurnace1290/VoidCoexistence?style=for-the-badge&logo=thunderstore&logoColor=white&label=Thunderstore&color=23ffb0)](https://thunderstore.io/c/riskofrain2/p/BlastFurnace1290/VoidCoexistence/)
+[![GitHub Release](https://img.shields.io/github/v/release/BlastFurnace1290/ArtifactOfCoexistence?style=for-the-badge&logo=github&label=GitHub%20Release)](https://github.com/BlastFurnace1290/ArtifactOfCoexistence/releases/latest)
+
+> **Download:** [Thunderstore (`BlastFurnace1290/VoidCoexistence`)](https://thunderstore.io/c/riskofrain2/p/BlastFurnace1290/VoidCoexistence/) · [GitHub Releases](https://github.com/BlastFurnace1290/ArtifactOfCoexistence/releases/latest)
+> - **Recommended (r2modman / Thunderstore Mod Manager):** Install directly from [Thunderstore](https://thunderstore.io/c/riskofrain2/p/BlastFurnace1290/VoidCoexistence/).
+> - **Manual BepInEx install:** Download `BlastFurnace1290-VoidCoexistence-x.y.z-ManualInstall.zip` from [GitHub Releases](https://github.com/BlastFurnace1290/ArtifactOfCoexistence/releases/latest) and extract its folder into `BepInEx/plugins/`.
 
 A Risk of Rain 2 mod that adds the **Artifact of Coexistence** — when enabled, void items no longer corrupt their uncorrupted counterparts, letting both function side-by-side in your inventory (for example, holding **Polylute** and **Ukulele** at the same time).
 
